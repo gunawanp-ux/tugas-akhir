@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Akhir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg-wrap">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">Tugas Akhir</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+        <a href="#model" class="btn-hero-ghost">Lihat Performa</a>
+      <a href="/demo" class="nav-cta">Klasifikasi</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">
+      Klasifikasi Teks Ujaran Kebencian<br>
+      <span class="hero-gradient">Menggunakan Metode SVM</span>
+    </h1>
+</section>
+
+<section class="section" id="fitur">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Fitur Utama</div>
+      <h2 class="section-title">Dalam Sistem Ini</h2>
+    </div>
+    <div class="fitur-grid">
+      <div class="fitur-card">
+        <div class="fitur-icon blue">SVM</div>
+        <div class="fitur-name">Klasifikasi SVM</div>
+        <div class="fitur-desc">Menggunakan hyperplane  untuk memisahkan data teks.</div>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon indigo">TF-IDF</div>
+        <div class="fitur-name">Fitur TF-IDF</div>
+        <div class="fitur-desc">Mengubah teks menjadi numerik</div>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon teal">AI</div>
+        <div class="fitur-name"> Hasil</div>
+        <div class="fitur-desc">Menyajikan alasan  dibalik hasil klasifikasi </div>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon blue">PP</div>
+        <div class="fitur-name">Preprocessing</div>
+        <div class="fitur-desc">Melalui tahap cleaning, normalisasi bahasa gaul, hingga stemming ke bemtuk baku.</div>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon indigo">K</div>
+        <div class="fitur-name">K-Fold</div>
+        <div class="fitur-desc">Pengujian model menggunakan K-Fold Cross Validation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="model">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 class="section-title">Performa Model</h2>
+    </div>
+    <div class="model-grid">
+      <div class="model-card highlight">
+        <div class="model-val">{{ model.akurasi }}%</div>
+        <div class="model-lbl">Akurasi</div>
+        <div class="model-bar"><div class="model-fill" data-val="{{ model.akurasi }}"></div></div>
+        <div class="model-std">±0.88%</div>
+      </div>
+      <div class="model-card">
+        <div class="model-val">{{ model.precision }}%</div>
+        <div class="model-lbl">Precision</div>
+        <div class="model-bar"><div class="model-fill" data-val="{{ model.precision }}"></div></div>
+      </div>
+      <div class="model-card">
+        <div class="model-val">{{ model.recall }}%</div>
+        <div class="model-lbl">Recall</div>
+        <div class="model-bar"><div class="model-fill" data-val="{{ model.recall }}"></div></div>
+      </div>
+      <div class="model-card">
+        <div class="model-val">{{ model.f1 }}%</div>
+        <div class="model-lbl">F1-Score</div>
+        <div class="model-bar"><div class="model-fill" data-val="{{ model.f1 }}"></div></div>
+      </div>
+      <div class="model-card highlight">
+        <div class="model-val">{{ model.auc }}%</div>
+        <div class="model-lbl">AUC</div>
+        <div class="model-bar">
+            <div class="model-fill" data-val="{{ model.auc }}">
+
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

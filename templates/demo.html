@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi — Tugas Akhir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg-wrap">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">Tugas Akhir</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#model" class="btn-hero-ghost">Lihat Performa</a>
+      <a href="/demo" class="nav-cta">Klasifikasi</a>
+    </div>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2 class="section-title">Form Klasifikasi Teks</h2>
+    </div>
+
+    <div class="deteksi-wrap">
+      
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Input Teks</div>
+        </div>
+        
+        <form id="form-klasifikasi" method="POST" action="/predict">
+          <div class="textarea-wrap">
+            <textarea name="text" id="text-input" placeholder="Masukkan kalimat atau teks di sini..." max-length="280" required></textarea>
+          </div>
+          <div class="textarea-footer">
+            <span id="char-count">0 / 280 karakter</span>
+            <button type="button" class="btn-clear" id="btn-clear">Bersihkan</button>
+          </div>
+          
+          <button type="submit" class="btn-klasifikasi" id="btn-submit">Mulai Analisis</button>
+        </form>
+
+        <div class="status-bar">
+          <div class="status-dot" id="status-dot"></div>
+          <span class="status-text" id="status-text">Sistem siap menerima input.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Hasil Analisis Model</div>
+          <div class="card-sub">Output prediksi dan pembobotan fitur secara real-time</div>
+        </div>
+
+        <div class="state-box" id="state-idle">
+          <div class="idle-circle">
+            SVM
+            <div class="idle-pulse"></div>
+          </div>
+          <div class="idle-title">Menunggu Input</div>
+          <div class="idle-sub">Ketikkan teks di form sebelah kiri dan tekan tombol untuk melihat analisis algoritma.</div>
+        </div>
+
+        <div class="state-box" id="state-loading" style="display: none;">
+          <div class="dots-wrap">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <div class="loading-title">Sedang memproses teks...</div>
+        </div>
+
+        <div id="state-result" style="display: none;">
+          <div class="verdict-box" id="verdict-box">
+            <div class="verdict-label" id="verdict-label">-</div>
+            <div class="verdict-conf" id="verdict-conf">Tingkat Kepercayaan Model: -</div>
+          </div>
+
+          <div class="akurasi-box">
+            <div class="akurasi-title">Metrik Validasi Kamus</div>
+            <div class="akurasi-row">
+              <div class="ak-item">
+                <div class="ak-val blue" id="val-tfidf">-</div>
+                <div class="ak-lbl">Tokens Terbaca</div>
+              </div>
+              <div class="ak-sep"></div>
+              <div class="ak-item">
+                <div class="ak-val" id="val-slang">-</div>
+                <div class="ak-lbl">Slang Disesuaikan</div>
+              </div>
+            </div>
+            <div class="conf-track">
+              <div class="conf-fill" id="conf-fill"></div>
+            </div>
+          </div>
+
+          <div class="prob-box">
+            <div class="prob-title">Probabilitas Distribusi Kelas</div>
+            <div class="prob-row">
+              <span class="prob-lbl safe">Non-Hate Speech</span>
+              <div class="prob-track"><div class="prob-fill safe-fill" id="prob-safe-fill"></div></div>
+              <span class="prob-num" id="prob-safe-num">0%</span>
+            </div>
+            <div class="prob-row">
+              <span class="prob-lbl hate">Hate Speech</span>
+              <div class="prob-track"><div class="prob-fill hate-fill" id="prob-hate-fill"></div></div>
+              <span class="prob-num" id="prob-hate-num">0%</span>
+            </div>
+          </div>
+
+          <div class="explain-box">
+            <div class="explain-title">Interpretasi Fitur (TF-IDF)</div>
+            <p class="explain-text" id="explain-text">-</p>
+            <div class="tw-label">Kata Kunci Dominan:</div>
+            <div class="tw-chips" id="feature-chips">
+              </div>
+          </div>
+
+          <button class="btn-reset" id="btn-reset">Uji Teks Lain</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
